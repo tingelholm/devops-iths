@@ -4,6 +4,14 @@ import { openStore } from './store.js'
 // App Service and Container Apps tell the app which port to listen on through PORT.
 const port = Number(process.env.PORT ?? 3000)
 
+let store
+try {
+  store = await openStore()
+} catch (error) {
+  console.error(JSON.stringify({ level: 'error', event: 'database_unreachable', error: error.message }))
+  process.exit(1)
+}
+
 const store = await openStore()
 console.log(`Waypoint is using ${store.description}`)
 const app = createApp(store)
