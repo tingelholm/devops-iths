@@ -12,7 +12,6 @@ try {
   process.exit(1)
 }
 
-const store = await openStore()
 console.log(`Waypoint is using ${store.description}`)
 const app = createApp(store)
 
