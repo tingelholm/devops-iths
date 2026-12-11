@@ -49,6 +49,19 @@ Logs.
 `AppServiceHTTPLogs` has a `CIp` column with the caller's IP address, which is personal data.
 Select the columns you need with `project` before copying anything out of Azure.
 
+## Why it is built this way
+
+OIDC instead of a stored secret: there is no long-lived password to leak, and the federated
+credential trusts only this repository on branch `main`.
+
+Bicep applied on every deploy: the repo is the truth, and anything changed by hand in the portal
+is overwritten on the next run. That is what let the whole environment be rebuilt from an empty
+resource group on 2026-12-11.
+
+A smoke test that requires the commit id, not just a 200: App Service keeps serving the old
+version for a while after a deploy. On 2026-11-04 the first six attempts answered 200 from the old
+code.
+
 ## Last tested
 
 2026-12-11: deployed commit dbbe7a2 with the steps above, and it worked. `/health` answered with
